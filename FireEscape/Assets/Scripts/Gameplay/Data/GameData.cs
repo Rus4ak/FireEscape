@@ -1,6 +1,6 @@
 public class GameData
 {
-    public static float soundsVolume;
-    public static float musicVolume;
-    public static float sensitivity;
+    public static float soundsVolume = .7f;
+    public static float musicVolume = .7f;
+    public static float sensitivity = 10;
 }
