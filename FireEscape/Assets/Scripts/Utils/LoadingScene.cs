@@ -3,8 +3,13 @@ using UnityEngine.SceneManagement;
 
 public class LoadingScene : MonoBehaviour
 {
-    public void Loading(string sceneName)
+    [SerializeField] private bool _isShowAd = false;
+
+    public async void Loading(string sceneName)
     {
+        if (_isShowAd)
+            await AdsManager.Instance.ShowNextLevelAd();
+
         SceneManager.LoadScene(sceneName);
     }
 }
