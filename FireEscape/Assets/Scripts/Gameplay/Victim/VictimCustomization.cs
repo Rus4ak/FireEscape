@@ -94,7 +94,7 @@ public class VictimCustomization : MonoBehaviour
         }
         else
         {
-            _activeFire.SetActive(false);
+            _activeFire?.SetActive(false);
             _activeFire = null;
             Destroy(this);
         }

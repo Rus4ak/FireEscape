@@ -43,9 +43,33 @@ public class Y8Data : MonoBehaviour
         {
             GameData.sensitivity = sensitivityData.Data.floatValue;
         }
+
+        JsResponse<SaveFileData> rescuedPeopleData =
+            await Y8.Instance.LoadDataAsync<SaveFileData>("RescuedPeople");
+
+        if (rescuedPeopleData.IsSuccess && rescuedPeopleData.Data != null)
+        {
+            GameData.rescuedPeople = rescuedPeopleData.Data.floatValue;
+        }
+
+        JsResponse<SaveFileData> lostPeopleData =
+            await Y8.Instance.LoadDataAsync<SaveFileData>("LostPeople");
+
+        if (lostPeopleData.IsSuccess && lostPeopleData.Data != null)
+        {
+            GameData.lostPeople = lostPeopleData.Data.floatValue;
+        }
+
+        JsResponse<SaveFileData> selectedLevelData =
+            await Y8.Instance.LoadDataAsync<SaveFileData>("SelectedLevel");
+
+        if (selectedLevelData.IsSuccess && selectedLevelData.Data != null)
+        {
+            GameData.selectedLevel = selectedLevelData.Data.floatValue;
+        }
     }
 
-    public async void Save()
+    public async void SaveOptions()
     {
         JsResponse<SetData> soundsData = await Y8.Instance.SaveDataAsync(
         "SoundsVolume",
@@ -81,6 +105,48 @@ public class Y8Data : MonoBehaviour
         if (sensitivityData.IsSuccess)
         {
             Debug.Log("Sensitivity saved");
+        }
+    }
+
+    public async void SaveProgress()
+    {
+        JsResponse<SetData> rescuedPeopleData = await Y8.Instance.SaveDataAsync(
+        "RescuedPeople",
+        new SaveFileData
+        {
+            floatValue = GameData.rescuedPeople
+        });
+
+        if (rescuedPeopleData.IsSuccess)
+        {
+            Debug.Log("Count of rescued people saved");
+        }
+
+        JsResponse<SetData> lostPeopleData = await Y8.Instance.SaveDataAsync(
+        "LostPeople",
+        new SaveFileData
+        {
+            floatValue = GameData.lostPeople
+        });
+
+        if (lostPeopleData.IsSuccess)
+        {
+            Debug.Log("Count of lost people saved");
+        }
+    }
+
+    public async void SaveLevel()
+    {
+        JsResponse<SetData> selectedLevelData = await Y8.Instance.SaveDataAsync(
+        "SelectedLevel",
+        new SaveFileData
+        {
+            floatValue = GameData.selectedLevel
+        });
+
+        if (selectedLevelData.IsSuccess)
+        {
+            Debug.Log("Selected Level saved");
         }
     }
 }

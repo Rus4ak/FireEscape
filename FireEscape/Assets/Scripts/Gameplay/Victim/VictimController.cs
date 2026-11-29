@@ -20,6 +20,7 @@ public class VictimController : MonoBehaviour, IInteractable, IHoverable
     private VictimCustomization _victimCustomization;
     private AudioSource _audioSource;
     private bool _isInWater;
+    private Coroutine _burningCoroutine;
 
     private void Awake()
     {
@@ -29,6 +30,8 @@ public class VictimController : MonoBehaviour, IInteractable, IHoverable
         StartCoroutine(TrampolineCheck());
 
         _audioSource.PlayOneShot(_screamSounds);
+
+        StartBurning(60f, 180f);
     }
 
     private void OnDisable()
@@ -77,12 +80,16 @@ public class VictimController : MonoBehaviour, IInteractable, IHoverable
         }
     }
 
-    private void StartBurning()
+    private void StartBurning(float minBurningTime, float maxBurningTime)
     {
-        float burningTime = Random.Range(_minBurningTime, _maxBurningTime);
+        float burningTime = Random.Range(minBurningTime, maxBurningTime);
 
         _victimCustomization.StartBurning(burningTime);
-        StartCoroutine(Burning(burningTime));
+
+        if (_burningCoroutine != null)
+            StopCoroutine(_burningCoroutine);
+        
+        _burningCoroutine = StartCoroutine(Burning(burningTime));
     }
 
     private IEnumerator Burning(float burningTime)
@@ -127,7 +134,7 @@ public class VictimController : MonoBehaviour, IInteractable, IHoverable
         _hipsRigidbody.AddForce(transform.forward * _jumpForce, ForceMode.Impulse);
         Destroy(GetComponent<Collider>());
         _victimCustomization.SetActiveBurning(true);
-        StartBurning();
+        StartBurning(_minBurningTime, _maxBurningTime);
         _audioSource.PlayOneShot(_screamSounds);
     }
 

@@ -7,6 +7,8 @@ public class LoadingScene : MonoBehaviour
 
     public async void Loading(string sceneName)
     {
+        Time.timeScale = 1;
+
         if (_isShowAd)
             await AdsManager.Instance.ShowNextLevelAd();
 

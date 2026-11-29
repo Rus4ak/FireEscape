@@ -44,7 +44,11 @@ public class ScoreCounter : MonoBehaviour
 
         if (lostPeople >= _deathToLose)
         {
+            Time.timeScale = 0;
             _gameOverMenu.SetActive(true);
+            GameData.rescuedPeople += rescuedPeople;
+            GameData.lostPeople += lostPeople;
+            Y8Data.Instance.SaveProgress();
         }
     }
 }

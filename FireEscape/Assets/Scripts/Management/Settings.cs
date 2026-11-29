@@ -25,6 +25,6 @@ public class Settings : MonoBehaviour
         _audioMixer.SetFloat("SoundsVolume", Mathf.Log10(Mathf.Max(GameData.soundsVolume, .0001f)) * 20);
         _audioMixer.SetFloat("MusicVolume", Mathf.Log10(Mathf.Max(GameData.musicVolume, .0001f)) * 20);
 
-        Y8Data.Instance.Save();
+        Y8Data.Instance.SaveOptions();
     }
 }
