@@ -767,6 +767,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4492952120848677862, guid: ae4a9e6116b95bd48a9fe899c2e4bba3, type: 3}
+      propertyPath: AppId
+      value: 6b0f35cb99a0c0eda4c678d3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4492952120848677862, guid: ae4a9e6116b95bd48a9fe899c2e4bba3, type: 3}
+      propertyPath: GameId
+      value: 297005
+      objectReference: {fileID: 0}
+    - target: {fileID: 4492952120848677862, guid: ae4a9e6116b95bd48a9fe899c2e4bba3, type: 3}
       propertyPath: AutoLogin
       value: 0
       objectReference: {fileID: 0}

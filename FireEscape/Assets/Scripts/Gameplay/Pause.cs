@@ -17,6 +17,9 @@ public class Pause : MonoBehaviour
 
     public void SetPause()
     {
+        if (Time.timeScale == 0 && !_isPaused)
+            return;
+
         if (_isPaused)
         {
             Time.timeScale = 1;

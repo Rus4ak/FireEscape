@@ -27,6 +27,8 @@ public class WaterBuoyancy : MonoBehaviour
 
         _defaultDrags.Add(rb, rb.linearDamping);
 
+        if (Mathf.Abs(rb.linearVelocity.y) < 1.5f) return;
+
         _splashSound.transform.position = other.transform.position;
         _splashSound.volume = Mathf.Clamp01(Mathf.Abs(rb.linearVelocity.y) / 15);
         _splashSound.Play();

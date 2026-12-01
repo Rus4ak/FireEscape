@@ -108,6 +108,7 @@ public class VictimController : MonoBehaviour, IInteractable, IHoverable
                 rb.freezeRotation = false;
             }
 
+            _hipsRigidbody.isKinematic = false;
             _victimCustomization.SetSadFace();
             _audioSource.PlayOneShot(_deathSound);
             ScoreCounter.Instance.AddLostPeople();

@@ -46,6 +46,7 @@ public class ScoreCounter : MonoBehaviour
         {
             Time.timeScale = 0;
             _gameOverMenu.SetActive(true);
+            Cursor.lockState = CursorLockMode.None;
             GameData.rescuedPeople += rescuedPeople;
             GameData.lostPeople += lostPeople;
             Y8Data.Instance.SaveProgress();

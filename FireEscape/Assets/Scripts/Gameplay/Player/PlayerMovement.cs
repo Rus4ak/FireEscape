@@ -41,6 +41,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0)
+        {
+            _sounds.StopMovingSound();
+            return;
+        }
+
         Vector2 input = _moveAction.ReadValue<Vector2>();
 
         _movement = (transform.forward * input.y +
@@ -115,7 +121,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnJump(InputValue value)
     {
-        if (value.isPressed && _isOnGround)
+        if (value.isPressed && _isOnGround && Time.timeScale > 0)
         {
             _rigidbody.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
             _sounds.PlayStartJumpingSound();
