@@ -5,6 +5,7 @@ using UnityEngine;
 public class LevelsMenu : MonoBehaviour
 {
     [SerializeField] private TMP_Text _successRateText;
+    [SerializeField] private GameObject _successRateHint;
 
     public int SuccessRate { get; private set; }
     public event Action OnSelectLevel;
@@ -14,6 +15,9 @@ public class LevelsMenu : MonoBehaviour
         SuccessRate = (int)(GameData.rescuedPeople - GameData.lostPeople);
 
         _successRateText.text = $"Success rate: {SuccessRate}";
+
+        if (HintData.isShowSuccessRateHint)
+            _successRateHint.SetActive(true);
     }
 
     public void SelectLevel(float level)
@@ -22,5 +26,12 @@ public class LevelsMenu : MonoBehaviour
         Y8Data.Instance.SaveLevel();
 
         OnSelectLevel?.Invoke();
+    }
+
+    public void CloseHint()
+    {
+        _successRateHint.SetActive(false);
+        HintData.isShowSuccessRateHint = false;
+        Y8Data.Instance.SaveHint();
     }
 }

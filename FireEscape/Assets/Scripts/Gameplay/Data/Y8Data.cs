@@ -67,6 +67,14 @@ public class Y8Data : MonoBehaviour
         {
             GameData.selectedLevel = selectedLevelData.Data.floatValue;
         }
+
+        JsResponse<SaveFileData> successRateHintData =
+            await Y8.Instance.LoadDataAsync<SaveFileData>("SuccessRateHint");
+
+        if (successRateHintData.IsSuccess && successRateHintData.Data != null)
+        {
+            HintData.isShowSuccessRateHint = successRateHintData.Data.boolValue;
+        }
     }
 
     public async void SaveOptions()
@@ -147,6 +155,21 @@ public class Y8Data : MonoBehaviour
         if (selectedLevelData.IsSuccess)
         {
             Debug.Log("Selected Level saved");
+        }
+    }
+
+    public async void SaveHint()
+    {
+        JsResponse<SetData> successRateHintData = await Y8.Instance.SaveDataAsync(
+        "SuccessRateHint",
+        new SaveFileData
+        {
+            boolValue = HintData.isShowSuccessRateHint
+        });
+
+        if (successRateHintData.IsSuccess)
+        {
+            Debug.Log("Hint saved");
         }
     }
 }
